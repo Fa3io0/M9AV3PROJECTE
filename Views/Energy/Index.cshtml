@@ -1,0 +1,107 @@
+@model M9AV3PROJECTE.Models.EnergyDashboardViewModel
+@{
+    ViewData["Title"] = "Panell Energic";
+}
+
+<section class="hero-panel" aria-labelledby="dashboard-title">
+    <p class="eyebrow">MP09 · AV3 · MVC + OOP</p>
+    <h1 id="dashboard-title">Panell de consum energetic de Catalunya</h1>
+    <p class="lead">Dades locals des de SQLite + meteo en temps real des d'un servei web extern.</p>
+</section>
+
+<section class="stats-grid" aria-label="Resum del sistema">
+    <article class="stat-card">
+        <h2>@Model.TotalRecords</h2>
+        <p>Registres a BBDD</p>
+    </article>
+    <article class="stat-card">
+        <h2>@Model.GlobalAverageKwh.ToString("N0") kWh</h2>
+        <p>Mitjana global</p>
+    </article>
+    <article class="stat-card">
+        <h2>@Model.GeneratedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</h2>
+        <p>Actualitzat</p>
+    </article>
+</section>
+
+<section class="content-grid" aria-label="Taula principal i meteo">
+    <article class="panel-card">
+        <div class="panel-header">
+            <h2>Ciutats amb mes consum</h2>
+            <a class="btn btn-sm btn-outline-light" asp-controller="Energy" asp-action="Cities">Veure totes</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dark table-striped align-middle mb-0">
+                <caption class="visually-hidden">Top de ciutats per consum total</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Ciutat</th>
+                        <th scope="col">Total kWh</th>
+                        <th scope="col">Mitjana</th>
+                        <th scope="col">Accio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var city in Model.CitySummaries.Take(5))
+                {
+                    <tr>
+                        <th scope="row">@city.City</th>
+                        <td>@city.TotalKwh.ToString("N0")</td>
+                        <td>@city.AverageKwh.ToString("N0")</td>
+                        <td>
+                            <a class="btn btn-sm btn-warning" asp-controller="Energy" asp-action="Detail" asp-route-city="@city.City">Detall</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="panel-card" aria-label="Widget meteorologic">
+        <h2>Meteo API (Barcelona)</h2>
+        @if (Model.Weather is not null)
+        {
+            <ul class="weather-list" role="list">
+                <li><strong>Temperatura:</strong> @Model.Weather.TemperatureC.ToString("N1") C</li>
+                <li><strong>Humitat:</strong> @Model.Weather.Humidity %</li>
+                <li><strong>Vent:</strong> @Model.Weather.WindKmh.ToString("N1") km/h</li>
+                <li><strong>Confort:</strong> @Model.Weather.ComfortLabel</li>
+            </ul>
+            <a class="btn btn-outline-warning" asp-controller="Energy" asp-action="ApiInspector" asp-route-city="Barcelona">Veure JSON deserialitzat</a>
+        }
+        else
+        {
+            <p role="status">No s'ha pogut recuperar la meteo ara mateix.</p>
+        }
+    </aside>
+</section>
+
+<section class="panel-card mt-4" aria-labelledby="latest-readings">
+    <h2 id="latest-readings">Ultimes lectures des de BBDD</h2>
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Mes</th>
+                    <th scope="col">Ciutat</th>
+                    <th scope="col">Sector</th>
+                    <th scope="col">Consum</th>
+                    <th scope="col">Per capita</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.RecentReadings)
+            {
+                <tr>
+                    <td>@item.Month.ToString("MM/yyyy")</td>
+                    <td>@item.City</td>
+                    <td>@item.Sector</td>
+                    <td>@item.Kwh.ToString("N0") kWh</td>
+                    <td>@item.CalculateKwhPerPerson().ToString("N4")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

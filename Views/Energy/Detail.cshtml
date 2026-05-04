@@ -1,0 +1,72 @@
+@model M9AV3PROJECTE.Models.EnergyCityDetailViewModel
+@{
+    ViewData["Title"] = "Detall ciutat";
+}
+
+<section class="hero-panel" aria-labelledby="detail-title">
+    <p class="eyebrow">Analitica local</p>
+    <h1 id="detail-title">@Model.City</h1>
+    <p class="lead">Vista detallada de consums mensuals, per capita i meteo associada.</p>
+</section>
+
+<section class="stats-grid" aria-label="Resum de ciutat">
+    <article class="stat-card">
+        <h2>@Model.Summary.TotalKwh.ToString("N0")</h2>
+        <p>Total kWh</p>
+    </article>
+    <article class="stat-card">
+        <h2>@Model.Summary.AverageKwh.ToString("N0")</h2>
+        <p>Mitjana kWh</p>
+    </article>
+    <article class="stat-card">
+        <h2>@Model.Summary.KwhPerPerson.ToString("N4")</h2>
+        <p>kWh per persona</p>
+    </article>
+</section>
+
+<section class="content-grid" aria-label="Detall i meteo">
+    <article class="panel-card">
+        <h2>Registres mensuals</h2>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Mes</th>
+                        <th scope="col">Sector</th>
+                        <th scope="col">Consum</th>
+                        <th scope="col">Estimacio anual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var reading in Model.Readings)
+                {
+                    <tr>
+                        <td>@reading.Month.ToString("MM/yyyy")</td>
+                        <td>@reading.Sector</td>
+                        <td>@reading.Kwh.ToString("N0") kWh</td>
+                        <td>@reading.EstimateYearlyConsumption().ToString("N0") kWh</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="panel-card">
+        <h2>Meteo local</h2>
+        @if (Model.Weather is null)
+        {
+            <p role="status">No hi ha dades meteorologiques disponibles per aquesta ciutat.</p>
+        }
+        else
+        {
+            <ul class="weather-list" role="list">
+                <li><strong>Temperatura:</strong> @Model.Weather.TemperatureC.ToString("N1") C</li>
+                <li><strong>Humitat:</strong> @Model.Weather.Humidity %</li>
+                <li><strong>Vent:</strong> @Model.Weather.WindKmh.ToString("N1") km/h</li>
+                <li><strong>Confort:</strong> @Model.Weather.ComfortLabel</li>
+            </ul>
+            <a class="btn btn-outline-warning" asp-controller="Energy" asp-action="ApiInspector" asp-route-city="@Model.City">Inspeccionar JSON</a>
+        }
+    </aside>
+</section>

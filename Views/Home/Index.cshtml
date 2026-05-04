@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Inici";
+}
+
+<section class="hero-panel" aria-labelledby="home-title">
+    <p class="eyebrow">Projecte Final AV3 - MP09</p>
+    <h1 id="home-title">Monitor de consum energetic municipal</h1>
+    <p class="lead">Aplicacio MVC en .NET 9 amb arquitectura orientada a objectes, consultes SQLite i consum de servei web extern.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-warning" asp-controller="Energy" asp-action="Index">Obrir panell</a>
+        <a class="btn btn-outline-light" asp-controller="Energy" asp-action="Cities">Veure ciutats</a>
+        <a class="btn btn-outline-light" asp-controller="Energy" asp-action="ApiInspector">Inspector API</a>
+    </div>
+</section>
+
+<section class="panel-card mt-4" aria-labelledby="requirements-title">
+    <h2 id="requirements-title">Requisits implementats</h2>
+    <ul>
+        <li>MVC .NET Core amb multiples rutes, models i vistes.</li>
+        <li>Consum d'API REST (Open-Meteo) amb deserialitzacio via Newtonsoft.Json.</li>
+        <li>Consultes a BBDD SQLite mitjancant Entity Framework Core.</li>
+        <li>Interficie orientada a accessibilitat, usabilitat i UX.</li>
+    </ul>
+</section>

@@ -1,0 +1,48 @@
+@model M9AV3PROJECTE.Models.WeatherSnapshot
+@{
+    ViewData["Title"] = "Inspector API";
+}
+
+<section class="hero-panel" aria-labelledby="api-title">
+    <p class="eyebrow">Serveis web + Newtonsoft.Json</p>
+    <h1 id="api-title">Inspector de resposta JSON</h1>
+    <p class="lead">Serialitzacio i deserialitzacio de la resposta de l'API Open-Meteo.</p>
+</section>
+
+<section class="panel-card" aria-label="Selector de ciutat">
+    <form method="get" asp-controller="Energy" asp-action="ApiInspector" class="row g-3 align-items-end">
+        <div class="col-md-8">
+            <label for="city" class="form-label">Selecciona ciutat</label>
+            <select id="city" name="city" class="form-select" aria-label="Ciutat per consultar meteo">
+                <option value="Barcelona">Barcelona</option>
+                <option value="Girona">Girona</option>
+                <option value="Tarragona">Tarragona</option>
+                <option value="Lleida">Lleida</option>
+                <option value="Sabadell">Sabadell</option>
+                <option value="Terrassa">Terrassa</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-warning w-100" type="submit">Consultar API</button>
+        </div>
+    </form>
+</section>
+
+<section class="content-grid mt-4" aria-label="Resultats API">
+    <article class="panel-card">
+        <h2>Dades deserialitzades</h2>
+        <ul class="weather-list" role="list">
+            <li><strong>Ciutat:</strong> @Model.City</li>
+            <li><strong>Temperatura:</strong> @Model.TemperatureC.ToString("N1") C</li>
+            <li><strong>Humitat:</strong> @Model.Humidity %</li>
+            <li><strong>Vent:</strong> @Model.WindKmh.ToString("N1") km/h</li>
+            <li><strong>Confort:</strong> @Model.ComfortLabel</li>
+            <li><strong>Timestamp:</strong> @Model.RetrievedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</li>
+        </ul>
+    </article>
+
+    <article class="panel-card">
+        <h2>JSON de la API (pretty print)</h2>
+        <pre class="json-view" tabindex="0">@Model.SourceJson</pre>
+    </article>
+</section>

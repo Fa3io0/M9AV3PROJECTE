@@ -1,0 +1,48 @@
+@model List<M9AV3PROJECTE.Models.CityConsumptionSummary>
+@{
+    ViewData["Title"] = "Ciutats";
+}
+
+<section class="hero-panel" aria-labelledby="cities-title">
+    <p class="eyebrow">Consulta BBDD</p>
+    <h1 id="cities-title">Ciutats i consum acumulat</h1>
+    <p class="lead">Filtra en directe per provar usabilitat i navegacio accessible.</p>
+</section>
+
+<section class="panel-card" aria-label="Filtre de ciutat">
+    <label class="form-label" for="cityFilter">Filtra per nom de ciutat</label>
+    <input id="cityFilter" class="form-control" type="search" placeholder="Ex: Girona" aria-describedby="filterHelp" />
+    <small id="filterHelp" class="text-light">El filtre actualitza la taula sense recarregar la pagina.</small>
+</section>
+
+<section class="panel-card mt-4" aria-labelledby="cities-table-title">
+    <h2 id="cities-table-title">Taula de resultats</h2>
+    <div class="table-responsive">
+        <table id="citiesTable" class="table table-dark table-striped align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Ciutat</th>
+                    <th scope="col">Registres</th>
+                    <th scope="col">Total kWh</th>
+                    <th scope="col">Mitjana kWh</th>
+                    <th scope="col">kWh/persona</th>
+                    <th scope="col">Accio</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var city in Model)
+            {
+                <tr>
+                    <th scope="row">@city.City</th>
+                    <td>@city.Registers</td>
+                    <td>@city.TotalKwh.ToString("N0")</td>
+                    <td>@city.AverageKwh.ToString("N0")</td>
+                    <td>@city.KwhPerPerson.ToString("N4")</td>
+                    <td><a class="btn btn-sm btn-warning" asp-controller="Energy" asp-action="Detail" asp-route-city="@city.City">Obrir</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p class="mt-3 mb-0" id="filterStatus" aria-live="polite"></p>
+</section>
